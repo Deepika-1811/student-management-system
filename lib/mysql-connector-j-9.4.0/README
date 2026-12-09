@@ -1,0 +1,172 @@
+# Student Management System
+
+A desktop-based Student Management System developed using **Java, Java Swing, JDBC, and MySQL**. This application provides an interactive dashboard to manage student information efficiently.
+
+## Project Overview
+
+The Student Management System helps users maintain student records through a graphical user interface. It supports student registration, record updates, deletion, searching, and CSV export.
+
+## Technologies Used
+
+- **Programming Language:** Java
+- **GUI:** Java Swing
+- **Database:** MySQL
+- **Database Connectivity:** JDBC
+- **IDE:** Visual Studio Code
+- **Database Tool:** MySQL Workbench
+
+## Features
+
+1. Add new student records.
+2. View all registered students.
+3. Update existing student information.
+4. Delete student records.
+5. Search student details.
+6. Dashboard statistics:
+   - Total number of students
+   - Number of departments
+   - Average student age
+7. Export student records to CSV.
+8. Input validation.
+9. Interactive and colorful graphical dashboard.
+
+## Project Structure
+
+```text
+StudentManagementSystem/
+│
+├── src/
+│   ├── DBConnection.java
+│   ├── Student.java
+│   ├── StudentDAO.java
+│   ├── Main.java
+│   └── StudentManagementGUI.java
+│
+├── lib/
+│   └── mysql-connector-j-9.4.0/
+│
+├── database/
+│   └── student_db.sql
+│
+├── out/
+├── README.md
+└── .gitignore
+```
+
+## Database Design
+
+**Database Name:** `student_db`
+
+**Table Name:** `students`
+
+| Column | Data Type |
+|---|---|
+| id | INT (Primary Key, Auto Increment) |
+| name | VARCHAR(100) |
+| email | VARCHAR(100) |
+| department | VARCHAR(50) |
+| age | INT |
+| phone | VARCHAR(15) |
+| gender | VARCHAR(10) |
+| course | VARCHAR(100) |
+| year_of_study | INT |
+| address | VARCHAR(255) |
+
+## Installation and Setup
+
+### 1. Install Requirements
+
+- Install Java JDK.
+- Install MySQL Server.
+- Install MySQL Workbench.
+- Download MySQL Connector/J.
+- Install Visual Studio Code with Java extensions.
+
+### 2. Create the Database
+
+Execute the following SQL commands in MySQL Workbench:
+
+```sql
+CREATE DATABASE student_db;
+
+USE student_db;
+
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    department VARCHAR(50),
+    age INT,
+    phone VARCHAR(15),
+    gender VARCHAR(10),
+    course VARCHAR(100),
+    year_of_study INT,
+    address VARCHAR(255)
+);
+```
+
+### 3. Configure Database Connection
+
+Update the database credentials in `DBConnection.java`.
+
+```java
+private static final String URL =
+    "jdbc:mysql://localhost:3306/student_db";
+
+private static final String USER = "root";
+
+private static final String PASSWORD = "YOUR_PASSWORD";
+```
+
+Do not upload your actual database password to GitHub.
+
+### 4. Compile the Project
+
+Run the following command from the project root directory:
+
+```powershell
+javac -cp "lib\mysql-connector-j-9.4.0\mysql-connector-j-9.4.0.jar" -d out src\*.java
+```
+
+### 5. Run the Application
+
+```powershell
+java -cp "out;lib\mysql-connector-j-9.4.0\mysql-connector-j-9.4.0.jar" StudentManagementGUI
+```
+
+## Application Workflow
+
+1. Launch the Student Management Dashboard.
+2. Enter student information.
+3. Click Add Student to register a student.
+4. Select a student from the records table to update or delete details.
+5. Use Search to find specific student records.
+6. Click Export CSV to save student information.
+
+## Future Enhancements
+
+- User authentication and role-based access.
+- Advanced student analytics.
+- Attendance management.
+- Report generation.
+- Improved database security.
+- Unit and integration testing.
+
+## Learning Outcomes
+
+- Understanding Java object-oriented programming.
+- Building desktop applications using Java Swing.
+- Connecting Java applications with MySQL using JDBC.
+- Implementing CRUD operations.
+- Working with relational databases.
+- Developing interactive graphical user interfaces.
+
+## Author
+
+**Your Name**
+
+Computer Science and Engineering
+
+## License
+
+This project is available under the MIT License.
